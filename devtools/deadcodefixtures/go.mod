@@ -2,4 +2,4 @@
 // `go vet ./...` and the lint of the provider never see it.
 module example.com/deadcodefixtures
 
-go 1.27.4
+go 1.27.5
