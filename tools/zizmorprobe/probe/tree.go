@@ -9,10 +9,16 @@ import (
 	"strings"
 )
 
-// File and directory modes of the scratch trees.
+// File and directory modes of everything this program creates in its scratch directory: the scratch trees,
+// the stub's directory, and the files the stub records. Only the user who runs the probes needs to read,
+// write or enter them (the script, git and the stub all run as that user); nothing here is an executable
+// that the program writes itself (the stub is a link to this program's own binary, and a copied file keeps
+// the mode of its source).
 const (
-	fileMode = 0o644
-	dirMode  = 0o755
+	// fileMode is the mode of a file the program creates: read and write for its owner only.
+	fileMode = 0o600
+	// dirMode is the mode of a directory the program creates: its owner only.
+	dirMode = 0o700
 )
 
 // tree is a scratch repository: a directory the fixtures change.
